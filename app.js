@@ -31,6 +31,7 @@
     {
       title: 'การดูแลของโค้ชทีมแข่งขัน', questions: [
         { title: 'คุณพ่อคุณแม่มีประสบการณ์กับการซ้อมหรือการแข่งขันของทีม CodeLab ไหมคะ?', type: 'radio', name: 'team_experience', options: ['มี', 'ยังไม่มี'], hint: 'หากยังไม่มี ระบบจะข้ามไปส่วนคอร์สใหม่ค่ะ' },
+        { title: 'น้องได้รับการดูแลจากโค้ชท่านใดบ้างคะ?', type: 'checkbox', name: 'coach_names', showIf: ['team_experience', 'มี'], optionsByBranch: { 'พระราม 2': ['ครูอ้อม', 'ครูเช็ค', 'ครูโม', 'ครูแน็ค', 'ครูแพรว'], 'เมืองทองธานี': ['ครูฟลุ๊ค', 'ครูโดนัท', 'ครูเชา', 'ครูไผ่'] }, hint: 'เลือกได้มากกว่า 1 ข้อค่ะ' },
         { title: 'คุณพ่อคุณแม่พึงพอใจกับการดูแลของโค้ชในแต่ละด้านแค่ไหนคะ?', type: 'rating', name: 'coach_rating', showIf: ['team_experience', 'มี'], rows: ['ความชัดเจนของเป้าหมายและแผนการซ้อม', 'การอธิบายบทบาทและความรับผิดชอบของสมาชิกทีม', 'การเปิดโอกาสให้สมาชิกทุกคนมีส่วนร่วมในการซ้อม', 'การให้คำแนะนำที่น้องนำไปฝึกต่อได้', 'การดูแลเด็กเมื่อกดดัน ผิดพลาด หรือมีความเห็นต่างในทีม', 'การอัปเดตผู้ปกครองเรื่องความพร้อมและพัฒนาการของน้อง', 'การเตรียมทีมก่อนแข่งและการทบทวนกับเด็กหลังแข่ง'] },
         { title: 'มีเรื่องไหนที่อยากให้โค้ชปรับในการซ้อม การดูแลเด็กในทีม หรือการสื่อสารกับผู้ปกครองคะ?', type: 'textarea', name: 'coach_suggestion', optional: true, showIf: ['team_experience', 'มี'], hint: 'ถ้าสะดวก ฝากความคิดเห็นเพิ่มเติมได้ค่ะ' }
       ]
@@ -62,6 +63,9 @@
   function renderQuestion(q) {
     const required = !(q.type === 'textarea' && q.optional);
     let body = '';
+    const options = q.optionsByBranch
+      ? (q.optionsByBranch[answers.get('branch:พระราม 2') ? 'พระราม 2' : 'เมืองทองธานี'] || [])
+      : q.options;
     if (q.type === 'rating') {
       const values = q.values || ['ชัดเจน', 'ค่อนข้างชัดเจน', 'ยังไม่ค่อยชัด', 'ยังไม่ทราบ'];
       const scaleOptions = q.values ? values.map(v => ({ value: v, label: v })) : [
@@ -71,7 +75,7 @@
       ];
       body = `<p class="hint rating-key">${esc(t(q.values ? 'เลือกคำตอบที่ตรงกับความเห็นของคุณพ่อคุณแม่ค่ะ' : scaleText))}</p><div class="rating-list">${q.rows.map((row, i) => `<div class="rating-row"><div class="rating-label">${esc(t(row))}</div><div class="scale" role="radiogroup" aria-label="${esc(t(row))}">${scaleOptions.map(option => `<label><input type="radio" name="${esc(q.name)}_${i + 1}" value="${esc(option.value)}" required><span>${esc(t(option.label))}</span></label>`).join('')}</div></div>`).join('')}</div>`;
     } else if (q.type === 'radio' || q.type === 'checkbox') {
-      body = `<div class="choices cols">${q.options.map((v, i) => `<label class="choice"><input type="${q.type}" name="${esc(q.name)}" value="${esc(v)}" ${required && q.type === 'radio' ? 'required' : ''} ${q.type === 'radio' ? `id="${esc(q.name)}_${i}"` : ''}><span>${esc(t(v))}</span></label>`).join('')}</div>`;
+      body = `<div class="choices cols">${options.map((v, i) => `<label class="choice"><input type="${q.type}" name="${esc(q.name)}" value="${esc(v)}" ${required && q.type === 'radio' ? 'required' : ''} ${q.type === 'radio' ? `id="${esc(q.name)}_${i}"` : ''}><span>${esc(t(v))}</span></label>`).join('')}</div>`;
     } else if (q.type === 'textarea') body = `<textarea name="${esc(q.name)}" placeholder="${esc(t('พิมพ์ความคิดเห็น (ถ้าสะดวก)'))}" ${required ? 'required' : ''}></textarea>`;
     else if (q.type === 'contact') body = `
       <label class="qtitle" for="contact_name">${esc(t('ชื่อผู้ติดต่อ'))} <span class="required">${esc(t('จำเป็น'))}</span></label>
@@ -164,6 +168,9 @@
       const key = `${input.name}:${input.value}`;
       if (input.type === 'radio') [...answers.keys()].forEach(answerKey => { if (answerKey.startsWith(`${input.name}:`)) answers.delete(answerKey); });
       if (input.checked) answers.set(key, true); else answers.delete(key);
+    }
+    if (input.name === 'branch') {
+      [...answers.keys()].forEach(key => { if (key.startsWith('coach_names:')) answers.delete(key); });
     }
     const q = visiblePages()[current]?.question;
     if (q?.type === 'checkbox' && ['programs', 'new_courses', 'continuation_concerns'].includes(q.name)) {

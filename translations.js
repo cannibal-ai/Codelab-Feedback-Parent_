@@ -1,5 +1,7 @@
 // Thai-to-English labels for the parent survey. Answer values stay in Thai for the sheet.
 window.SURVEY_TRANSLATIONS = {
+    'น้องได้รับการดูแลจากโค้ชท่านใดบ้างคะ?': 'Which coach or coaches have worked with your child?',
+    'เลือกได้มากกว่า 1 ข้อค่ะ': 'Select all coaches who have worked with your child.',
     'Parent feedback · แบบสอบถามที่ 1': 'Parent feedback · Survey 1',
     'แบบสอบถามความคิดเห็นผู้ปกครอง': 'Parent Feedback Survey',
     'ขอเชิญคุณพ่อคุณแม่ร่วมสะท้อนประสบการณ์การเรียนของน้อง ทั้งสิ่งที่เราทำได้ดีและสิ่งที่อยากให้ปรับปรุง ทีมบริหารจะนำคำตอบไปพัฒนาหลักสูตร การสอน การดูแลทีมแข่งขัน และการประสานงานของแต่ละสาขาค่ะ': 'We invite you to share your child’s learning experience, including what is working well and what could be improved. The management team will use your feedback to improve our curriculum, teaching, competition team support, and branch coordination.',
