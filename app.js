@@ -55,12 +55,16 @@
 
   const form = document.getElementById('survey');
   const host = document.getElementById('questionHost');
-  const pages = sections.flatMap((section, si) => section.questions.map((question, qi) => ({ section, question, si, qi })));
+  const pages = sections.flatMap((section, si) => section.questions.flatMap((question, qi) =>
+    question.type === 'rating'
+      ? question.rows.map((row, rowIndex) => ({ section, question, si, qi, row, rowIndex }))
+      : [{ section, question, si, qi, rowIndex: null }]
+  ));
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let currentLanguage = localStorage.getItem('codelab_language') || 'th';
   const t = value => currentLanguage === 'en' ? window.surveyTranslate(value) : value;
   const scaleText = 'เกณฑ์คะแนน: 1 = พึงพอใจน้อยที่สุด · 2 = พึงพอใจน้อย · 3 = พึงพอใจปานกลาง · 4 = พึงพอใจมาก · 5 = พึงพอใจมากที่สุด · ยังไม่มีประสบการณ์ / ประเมินไม่ได้';
-  function renderQuestion(q) {
+  function renderQuestion(q, rowIndex = null) {
     const required = !(q.type === 'textarea' && q.optional);
     let body = '';
     const options = q.optionsByBranch
@@ -77,7 +81,8 @@
         { value: '2', label: '2' }, { value: '1', label: '1' },
         { value: 'ประเมินไม่ได้', label: 'ประเมินไม่ได้' }
       ];
-      body = `<p class="hint rating-key">${esc(t(q.values ? 'เลือกคำตอบที่ตรงกับความเห็นของคุณพ่อคุณแม่ค่ะ' : scaleText))}</p><div class="rating-list">${q.rows.map((row, i) => `<div class="rating-row"><div class="rating-label">${esc(t(row))}</div><div class="scale" role="radiogroup" aria-label="${esc(t(row))}">${scaleOptions.map(option => `<label><input type="radio" name="${esc(q.name)}_${i + 1}" value="${esc(option.value)}" required><span>${esc(t(option.label))}</span></label>`).join('')}</div></div>`).join('')}</div>`;
+      const row = q.rows[rowIndex];
+      body = `<p class="question-context">${esc(t(q.title))}</p><p class="hint rating-key">${esc(t(q.values ? 'เลือกคำตอบที่ตรงกับความเห็นของคุณพ่อคุณแม่ค่ะ' : scaleText))}</p><div class="rating-list"><div class="rating-row"><div class="scale" role="radiogroup" aria-label="${esc(t(row))}">${scaleOptions.map(option => `<label><input type="radio" name="${esc(q.name)}_${rowIndex + 1}" value="${esc(option.value)}" required><span>${esc(t(option.label))}</span></label>`).join('')}</div></div></div>`;
     } else if (q.type === 'radio' || q.type === 'checkbox') {
       body = `<div class="choices cols">${options.map((v, i) => `<label class="choice"><input type="${q.type}" name="${esc(q.name)}" value="${esc(v)}" ${required && q.type === 'radio' ? 'required' : ''} ${q.type === 'radio' ? `id="${esc(q.name)}_${i}"` : ''}><span>${esc(t(v))}</span></label>`).join('')}</div>`;
     } else if (q.type === 'textarea') body = `<textarea name="${esc(q.name)}" placeholder="${esc(t('พิมพ์ความคิดเห็น (ถ้าสะดวก)'))}" ${required ? 'required' : ''}></textarea>`;
@@ -93,7 +98,8 @@
     const marker = required
       ? `<span class="required">${esc(t('จำเป็น'))}</span>`
       : `<span class="hint-inline">${esc(t('ไม่บังคับตอบ (ถ้าสะดวก)'))}</span>`;
-    return `<div class="wizard-page"><div class="question"><p class="qtitle">${esc(t(q.title))} ${marker}</p>${q.hint ? `<p class="hint">${esc(t(q.hint))}</p>` : ''}${body}</div></div>`;
+    const title = q.type === 'rating' ? q.rows[rowIndex] : q.title;
+    return `<div class="wizard-page"><div class="question"><p class="qtitle">${esc(t(title))} ${marker}</p>${q.type !== 'rating' && q.hint ? `<p class="hint">${esc(t(q.hint))}</p>` : ''}${body}</div></div>`;
   }
   let current = 0;
   const answers = new Map();
@@ -120,8 +126,8 @@
     });
     const list = visiblePages();
     current = Math.max(0, Math.min(index, list.length - 1));
-    const { section, question, si } = list[current];
-    host.innerHTML = renderQuestion(question);
+    const { section, question, si, rowIndex } = list[current];
+    host.innerHTML = renderQuestion(question, rowIndex);
     host.querySelector('.wizard-page')?.append(nav);
     host.querySelectorAll('input, textarea, select').forEach(control => {
       if (control.type === 'radio' || control.type === 'checkbox') control.checked = answers.has(`${control.name}:${control.value}`);

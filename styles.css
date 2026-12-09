@@ -444,6 +444,12 @@ textarea {
     margin: 0 0 14px;
 }
 
+.wizard-page .question-context {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
 .wizard-page .rating-row {
     margin: 0;
     padding: 16px 18px;
