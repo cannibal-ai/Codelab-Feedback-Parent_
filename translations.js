@@ -416,7 +416,10 @@ Object.assign(window.SURVEY_TRANSLATIONS, {
     'ข้อ': 'Question',
     ' จาก ': ' of ',
     'เลือกได้ไม่เกิน ': 'Choose up to ',
-    ' ข้อค่ะ': ' options.'
+    ' ข้อค่ะ': ' options.',
+    'ถ้า CodeLab ปรับปรุงได้ 3 เรื่อง คุณพ่อคุณแม่อยากให้เริ่มจากเรื่องไหนคะ?': 'Which three areas would you like CodeLab to improve first?',
+    'เลือกได้ไม่เกิน 3 เรื่อง ไม่จำเป็นต้องกรอกครบทุกช่องค่ะ': 'Choose up to three areas. You do not need to fill in all three.',
+    'เลือกเรื่องที่อยากให้ปรับปรุง': 'Choose an area to improve'
 });
 
 window.surveyTranslate = function (value) {

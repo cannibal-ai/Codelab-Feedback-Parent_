@@ -1,13 +1,13 @@
 :root {
-    --ink: #292847;
-    --muted: #77768a;
-    --yellow: #ffd43b;
-    --yellow-dark: #e7ba2c;
-    --pale: #fff6d6;
+    --ink: #000000;
+    --muted: #444444;
+    --yellow: #EF443A;
+    --yellow-dark: #c9322a;
+    --pale: #fff0ee;
     --line: #e8e6ee;
-    --surface: #f8f7fb;
+    --surface: #ffffff;
     --paper: #ffffff;
-    --bg: #fffaf0;
+    --bg: #ffffff;
     --radius: 24px;
 }
 
@@ -88,8 +88,8 @@ textarea {
     margin-top: 17px;
     padding: 12px 16px;
     border-radius: 16px;
-    background: #fff1c2;
-    color: #66551b;
+    background: #fff0ee;
+    color: #7a2924;
     font-size: 13px;
 }
 
@@ -110,14 +110,14 @@ textarea {
     border: 0;
     border-radius: 999px;
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     box-shadow: 0 4px 0 var(--yellow-dark);
     font: 600 17px "Prompt", sans-serif;
     cursor: pointer;
 }
 
 .btn-start:hover {
-    background: #ffca1b;
+    background: #d93a31;
 }
 
 .btn-start:active {
@@ -147,7 +147,7 @@ textarea {
 
 .lang-button.active {
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     box-shadow: 0 2px 0 var(--yellow-dark);
 }
 
@@ -209,7 +209,7 @@ form {
     height: 35px;
     border-radius: 50%;
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     font-weight: 800;
 }
 
@@ -297,7 +297,7 @@ form {
 .choice input {
     flex: 0 0 auto;
     margin: 0;
-    accent-color: #d3a400;
+    accent-color: #EF443A;
 }
 
 .choice span {
@@ -322,7 +322,7 @@ textarea {
 .text-input:focus,
 textarea:focus {
     border-color: var(--yellow-dark);
-    box-shadow: 0 0 0 3px #ffc40030;
+    box-shadow: 0 0 0 3px #EF443A30;
 }
 
 textarea {
@@ -395,12 +395,12 @@ textarea {
 .scale input:checked+span {
     border-color: var(--yellow-dark);
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     transform: scale(1.05);
 }
 
 .scale label:focus-within span {
-    outline: 3px solid #ffc40060;
+    outline: 3px solid #EF443A60;
 }
 
 /* Wizard */
@@ -408,7 +408,7 @@ textarea {
 .wizard-page {
     position: relative;
     overflow: hidden;
-    padding: 26px 26px 24px;
+    padding: 28px 28px 24px;
     border: 2px solid #f0edf5;
     border-radius: 28px;
     background: #fff;
@@ -452,8 +452,9 @@ textarea {
 .wizard-nav {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
-    margin-top: 24px;
+    margin-top: 32px;
 }
 
 .wizard-nav button {
@@ -476,12 +477,12 @@ textarea {
 
 .btn-next {
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     box-shadow: 0 4px 0 var(--yellow-dark);
 }
 
 .btn-next:hover {
-    background: #ffca1b;
+    background: #d93a31;
 }
 
 .btn-next:active,
@@ -501,14 +502,14 @@ textarea {
     border: 0;
     border-radius: 999px;
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     box-shadow: 0 4px 0 var(--yellow-dark);
     font: 600 18px "Prompt", sans-serif;
     cursor: pointer;
 }
 
 .submit:hover {
-    background: #ffca1b;
+    background: #d93a31;
 }
 
 .submit:disabled {
@@ -541,7 +542,7 @@ textarea {
     margin: 0 auto 15px;
     border-radius: 50%;
     background: var(--yellow);
-    color: var(--ink);
+    color: #ffffff;
     box-shadow: 0 5px 0 var(--yellow-dark);
     font-size: 26px;
 }
@@ -686,14 +687,14 @@ textarea {
 }
 
 .teacher-card:hover {
-    border-color: #9eafff;
+    border-color: #f49a94;
     transform: translateY(-2px);
 }
 
 .teacher-card:has(input:checked) {
     border-color: var(--blue);
     background: var(--pale);
-    box-shadow: 0 0 0 2px #4263eb20;
+    box-shadow: 0 0 0 2px #EF443A20;
 }
 
 .teacher-card input {
@@ -733,4 +734,36 @@ textarea {
     .teacher-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
+
+.brand-logo {
+    display: block;
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.priority-fields {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.priority-field {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.priority-none {
+    width: fit-content;
+    min-height: auto;
+}
+
+.priority-field select:disabled {
+    background: #f1f1f1;
+    color: #777;
+    cursor: not-allowed;
 }

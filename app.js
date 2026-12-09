@@ -3,15 +3,15 @@
   const sections = [
     {
       title: 'ข้อมูลการเรียนของน้อง', desc: 'ช่วยให้เราเข้าใจบริบทของคำตอบค่ะ', questions: [
-        { title: 'น้องเรียนที่สาขาไหนคะ?', type: 'radio', name: 'branch', hint: 'เลือก 1 ข้อค่ะ', options: ['เมืองทองธานี', 'พระราม 2'] },
+        { title: 'น้องเรียนที่สาขาไหนคะ?', type: 'radio', name: 'branch', hint: 'เลือกได้ไม่เกิน 3 เรื่อง ไม่จำเป็นต้องกรอกครบทุกช่องค่ะ', options: ['เมืองทองธานี', 'พระราม 2'] },
         { title: 'ช่วงที่ผ่านมา น้องเรียนหลักสูตรหรือเข้าร่วมโปรแกรมอะไรบ้างคะ?', type: 'checkbox', name: 'programs', hint: 'เลือกได้หลายข้อค่ะ', options: ['VEX GO', 'VEX IQ', 'VEX V5', 'Python', 'Pre-Competition', 'ทีมแข่งขัน', 'อื่น ๆ'] },
-        { title: 'น้องเรียนกับ CodeLab มานานแค่ไหนแล้วคะ?', type: 'radio', name: 'duration', hint: 'เลือก 1 ข้อค่ะ', options: ['น้อยกว่า 3 เดือน', '3–6 เดือน', 'มากกว่า 6 เดือนถึง 1 ปี', 'มากกว่า 1 ปี'] }
+        { title: 'น้องเรียนกับ CodeLab มานานแค่ไหนแล้วคะ?', type: 'radio', name: 'duration', hint: 'เลือกได้ไม่เกิน 3 เรื่อง ไม่จำเป็นต้องกรอกครบทุกช่องค่ะ', options: ['น้อยกว่า 3 เดือน', '3–6 เดือน', 'มากกว่า 6 เดือนถึง 1 ปี', 'มากกว่า 1 ปี'] }
       ]
     },
     {
       title: 'ประสบการณ์โดยรวมและสิ่งที่อยากให้ CodeLab ปรับก่อน', desc: 'เกณฑ์คะแนนเดียวกันใช้กับทุกข้อ และมีตัวเลือก “ยังไม่มีประสบการณ์ / ประเมินไม่ได้” ทุกแถวค่ะ', questions: [
         { title: 'จากประสบการณ์ที่ผ่านมา คุณพ่อคุณแม่พึงพอใจกับแต่ละด้านแค่ไหนคะ?', type: 'rating', name: 'overall_rating', rows: ['ความสนุกและความอยากมาเรียนของน้อง', 'พัฒนาการของน้องเมื่อเทียบกับก่อนเริ่มเรียน', 'ความเหมาะสมของเนื้อหาและระดับความยาก', 'ความคุ้มค่าของค่าเรียนเมื่อเทียบกับสิ่งที่น้องได้รับ', 'ความสะดวกของตารางเรียนและการเรียนชดเชย', 'ความพร้อมของห้องเรียนและอุปกรณ์', 'ความปลอดภัยและการดูแลน้องระหว่างอยู่ที่สาขา'] },
-        { title: 'ถ้า CodeLab ปรับปรุงได้ 1 เรื่องก่อน คุณพ่อคุณแม่อยากให้เริ่มจากเรื่องไหนคะ?', type: 'radio', name: 'priority', hint: 'เลือก 1 ข้อค่ะ', options: ['หลักสูตรและเนื้อหาที่เรียน', 'วิธีสอนและการดูแลเด็กในห้องเรียน', 'การอัปเดตพัฒนาการและการแนะนำคอร์สถัดไป', 'การตอบคำถามและการประสานงานของแอดมิน', 'ตารางเรียนและการเรียนชดเชย', 'การซ้อมและการดูแลทีมแข่งขัน', 'สถานที่ ห้องเรียน และอุปกรณ์', 'ความปลอดภัยระหว่างอยู่ที่สาขา', 'ค่าเรียนและความชัดเจนของค่าใช้จ่าย', 'อื่น ๆ', 'ยังไม่มีเรื่องที่อยากให้เร่งปรับ'] },
+        { title: 'ถ้า CodeLab ปรับปรุงได้ 3 เรื่อง คุณพ่อคุณแม่อยากให้เริ่มจากเรื่องไหนคะ?', type: 'priority', name: 'priority', hint: 'เลือกได้ไม่เกิน 3 เรื่อง ไม่จำเป็นต้องกรอกครบทุกช่องค่ะ', options: ['หลักสูตรและเนื้อหาที่เรียน', 'วิธีสอนและการดูแลเด็กในห้องเรียน', 'การอัปเดตพัฒนาการและการแนะนำคอร์สถัดไป', 'การตอบคำถามและการประสานงานของแอดมิน', 'ตารางเรียนและการเรียนชดเชย', 'การซ้อมและการดูแลทีมแข่งขัน', 'สถานที่ ห้องเรียน และอุปกรณ์', 'ความปลอดภัยระหว่างอยู่ที่สาขา', 'ค่าเรียนและความชัดเจนของค่าใช้จ่าย', 'อื่น ๆ'], noneOption: 'ยังไม่มีเรื่องที่อยากให้เร่งปรับ' },
         { title: 'ในเรื่องที่เลือก อยากให้เราปรับอะไร และอยากให้เปลี่ยนเป็นแบบไหนคะ?', type: 'textarea', name: 'priority_detail', optional: true, hint: 'ถ้าสะดวก สามารถยกตัวอย่างเหตุการณ์ได้ค่ะ' }
       ]
     },
@@ -31,7 +31,7 @@
     {
       title: 'การดูแลของโค้ชทีมแข่งขัน', questions: [
         { title: 'คุณพ่อคุณแม่มีประสบการณ์กับการซ้อมหรือการแข่งขันของทีม CodeLab ไหมคะ?', type: 'radio', name: 'team_experience', options: ['มี', 'ยังไม่มี'], hint: 'หากยังไม่มี ระบบจะข้ามไปส่วนคอร์สใหม่ค่ะ' },
-        { title: 'น้องได้รับการดูแลจากโค้ชท่านใดบ้างคะ?', type: 'checkbox', name: 'coach_names', showIf: ['team_experience', 'มี'], optionsByBranch: { 'พระราม 2': ['ครูอ้อม', 'ครูเช็ค', 'ครูโม', 'ครูแน็ค', 'ครูแพรว'], 'เมืองทองธานี': ['ครูฟลุ๊ค', 'ครูโดนัท', 'ครูเชา', 'ครูไผ่'] }, hint: 'เลือกได้มากกว่า 1 ข้อค่ะ' },
+        { title: 'น้องได้รับการดูแลจากโค้ชท่านใดบ้างคะ?', type: 'radio', name: 'coach_names', showIf: ['team_experience', 'มี'], optionsByBranch: { 'พระราม 2': ['ครูอ้อม', 'ครูเช็ค', 'ครูโม', 'ครูแน็ค', 'ครูแพรว'], 'เมืองทองธานี': ['ครูฟลุ๊ค', 'ครูโดนัท', 'ครูเชา', 'ครูไผ่'] }, hint: 'เลือก 1 ข้อค่ะ' },
         { title: 'คุณพ่อคุณแม่พึงพอใจกับการดูแลของโค้ชในแต่ละด้านแค่ไหนคะ?', type: 'rating', name: 'coach_rating', showIf: ['team_experience', 'มี'], rows: ['ความชัดเจนของเป้าหมายและแผนการซ้อม', 'การอธิบายบทบาทและความรับผิดชอบของสมาชิกทีม', 'การเปิดโอกาสให้สมาชิกทุกคนมีส่วนร่วมในการซ้อม', 'การให้คำแนะนำที่น้องนำไปฝึกต่อได้', 'การดูแลเด็กเมื่อกดดัน ผิดพลาด หรือมีความเห็นต่างในทีม', 'การอัปเดตผู้ปกครองเรื่องความพร้อมและพัฒนาการของน้อง', 'การเตรียมทีมก่อนแข่งและการทบทวนกับเด็กหลังแข่ง'] },
         { title: 'มีเรื่องไหนที่อยากให้โค้ชปรับในการซ้อม การดูแลเด็กในทีม หรือการสื่อสารกับผู้ปกครองคะ?', type: 'textarea', name: 'coach_suggestion', optional: true, showIf: ['team_experience', 'มี'], hint: 'ถ้าสะดวก ฝากความคิดเห็นเพิ่มเติมได้ค่ะ' }
       ]
@@ -66,7 +66,11 @@
     const options = q.optionsByBranch
       ? (q.optionsByBranch[answers.get('branch:พระราม 2') ? 'พระราม 2' : 'เมืองทองธานี'] || [])
       : q.options;
-    if (q.type === 'rating') {
+    if (q.type === 'priority') {
+      const choices = q.options.slice(0, -1);
+      const noneLabel = q.noneOption;
+      body = `<div class="priority-fields">${[1, 2, 3].map(i => `<label class="priority-field"><span>${i}.</span><select class="text-input" name="priority_${i}"><option value="">${esc(currentLanguage === 'en' ? 'Choose an improvement area' : 'เลือกเรื่องที่อยากให้ปรับปรุง')}</option>${choices.map(v => `<option value="${esc(v)}">${esc(t(v))}</option>`).join('')}</select></label>`).join('')}</div><label class="choice priority-none"><input type="checkbox" name="priority_none" value="${esc(noneLabel)}"><span>${esc(t(noneLabel))}</span></label>`;
+    } else if (q.type === 'rating') {
       const values = q.values || ['ชัดเจน', 'ค่อนข้างชัดเจน', 'ยังไม่ค่อยชัด', 'ยังไม่ทราบ'];
       const scaleOptions = q.values ? values.map(v => ({ value: v, label: v })) : [
         { value: '5', label: '5' }, { value: '4', label: '4' }, { value: '3', label: '3' },
@@ -89,7 +93,7 @@
     const marker = required
       ? `<span class="required">${esc(t('จำเป็น'))}</span>`
       : `<span class="hint-inline">${esc(t('ไม่บังคับตอบ (ถ้าสะดวก)'))}</span>`;
-    return `<div class="section"><div class="question"><p class="qtitle">${esc(t(q.title))} ${marker}</p>${q.hint ? `<p class="hint">${esc(t(q.hint))}</p>` : ''}${body}</div></div>`;
+    return `<div class="wizard-page"><div class="question"><p class="qtitle">${esc(t(q.title))} ${marker}</p>${q.hint ? `<p class="hint">${esc(t(q.hint))}</p>` : ''}${body}</div></div>`;
   }
   let current = 0;
   const answers = new Map();
@@ -105,7 +109,9 @@
     return pages.filter(({ question: q }) => !q.showIf || isSelected(q.showIf[0], q.showIf[1]));
   }
   function showPage(index) {
-    host.querySelectorAll('input, textarea').forEach(control => {
+    const nav = form.querySelector('.wizard-nav');
+    nav?.remove();
+    host.querySelectorAll('input, textarea, select').forEach(control => {
       if (control.type === 'radio' || control.type === 'checkbox') {
         const key = `${control.name}:${control.value}`;
         if (control.checked) answers.set(key, true);
@@ -116,10 +122,15 @@
     current = Math.max(0, Math.min(index, list.length - 1));
     const { section, question, si } = list[current];
     host.innerHTML = renderQuestion(question);
-    host.querySelectorAll('input, textarea').forEach(control => {
+    host.querySelector('.wizard-page')?.append(nav);
+    host.querySelectorAll('input, textarea, select').forEach(control => {
       if (control.type === 'radio' || control.type === 'checkbox') control.checked = answers.has(`${control.name}:${control.value}`);
       else if (answers.has(control.name)) control.value = answers.get(control.name);
     });
+    if (question.type === 'priority') {
+      const none = host.querySelector('[name="priority_none"]');
+      host.querySelectorAll('[name^="priority_"]:not([name="priority_none"])').forEach(select => { select.disabled = !!none?.checked; });
+    }
     document.getElementById('stepPart').textContent = currentLanguage === 'en' ? `Part ${si + 1} of ${sections.length}` : `ส่วนที่ ${si + 1} จาก ${sections.length}`;
     document.getElementById('stepTitle').textContent = t(section.title);
     document.getElementById('stepDesc').textContent = t(section.desc || '');
@@ -144,13 +155,23 @@
         return false;
       }
     }
+    if (q.type === 'priority') {
+      const hasPriority = [...host.querySelectorAll('[name^="priority_"]:not([name="priority_none"])')].some(select => select.value);
+      const noPriority = host.querySelector('[name="priority_none"]').checked;
+      if (!hasPriority && !noPriority) {
+        const toast = document.getElementById('toast');
+        toast.textContent = currentLanguage === 'en' ? 'Choose at least one improvement area or select “Nothing needs urgent improvement”.' : 'กรุณาเลือกหัวข้อที่อยากให้ปรับปรุงอย่างน้อย 1 ช่อง หรือเลือก “ยังไม่มีเรื่องที่อยากให้เร่งปรับ” ค่ะ';
+        toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2800);
+        return false;
+      }
+    }
     if (q.type === 'checkbox' && !host.querySelector(`[name="${q.name}"]:checked`)) {
       const toast = document.getElementById('toast');
       toast.textContent = t('กรุณาเลือกอย่างน้อย 1 ข้อก่อนกดต่อไปค่ะ');
       toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2600);
       return false;
     }
-    const invalid = [...host.querySelectorAll('input, textarea')].find(control => !control.checkValidity());
+    const invalid = [...host.querySelectorAll('input, textarea, select')].find(control => !control.checkValidity());
     if (invalid) { invalid.reportValidity(); return false; }
     return true;
   }
@@ -173,6 +194,18 @@
       [...answers.keys()].forEach(key => { if (key.startsWith('coach_names:')) answers.delete(key); });
     }
     const q = visiblePages()[current]?.question;
+    if (q?.type === 'priority') {
+      const none = host.querySelector('[name="priority_none"]');
+      const selects = host.querySelectorAll('[name^="priority_"]:not([name="priority_none"])');
+      if (input.name === 'priority_none' && input.checked) {
+        selects.forEach(select => { select.value = ''; select.disabled = true; answers.delete(select.name); });
+      } else if (input.name.startsWith('priority_') && input.name !== 'priority_none' && input.value) {
+        if (none) { none.checked = false; answers.delete(`priority_none:${none.value}`); }
+        selects.forEach(select => { select.disabled = false; });
+      } else if (input.name === 'priority_none' && none && !none.checked) {
+        selects.forEach(select => { select.disabled = false; });
+      }
+    }
     if (q?.type === 'checkbox' && ['programs', 'new_courses', 'continuation_concerns'].includes(q.name)) {
       const exclusive = q.name === 'continuation_concerns' ? 'ยังไม่มีเรื่องที่ทำให้ลังเล' : q.name === 'new_courses' ? 'ยังไม่มีคอร์สที่สนใจเพิ่ม' : null;
       if (exclusive && input.value === exclusive && input.checked) {
@@ -204,7 +237,7 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!validatePage()) return;
-    host.querySelectorAll('input, textarea').forEach(control => {
+    host.querySelectorAll('input, textarea, select').forEach(control => {
       if (control.type === 'radio' || control.type === 'checkbox') {
         const key = `${control.name}:${control.value}`;
         if (control.checked) answers.set(key, true); else if (control.type === 'radio') answers.delete(key);
@@ -217,6 +250,13 @@
         const values = valuesFor(`${q.name}_${i + 1}`);
         if (values.length) data[`${q.name}_${i + 1}`] = values[0];
       });
+      else if (q.type === 'priority') {
+        const selected = [1, 2, 3].map(i => answers.get(`priority_${i}`) || '');
+        selected.forEach((value, i) => { if (value) data[`priority_${i + 1}`] = value; });
+        if (selected.some(Boolean)) data.priority = selected.filter(Boolean).join(' | ');
+        const none = valuesFor('priority_none');
+        if (none.length) data.priority_none = none[0];
+      }
       else if (q.type === 'checkbox') data[q.name] = valuesFor(q.name);
       else if (q.type === 'radio') { const values = valuesFor(q.name); if (values.length) data[q.name] = values[0]; }
       else if (q.type === 'contact') q.fields.forEach(field => { if (answers.has(field)) data[field] = answers.get(field); });
