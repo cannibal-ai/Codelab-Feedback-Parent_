@@ -393,9 +393,10 @@ textarea {
 }
 
 .scale input:checked+span {
-    border-color: var(--yellow-dark);
-    background: var(--yellow);
-    color: #ffffff;
+    border-color: var(--yellow);
+    background: #fff0ee;
+    color: var(--ink);
+    box-shadow: 0 0 0 3px #EF443A40;
     transform: scale(1.05);
 }
 
