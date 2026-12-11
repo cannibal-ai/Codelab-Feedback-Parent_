@@ -114,6 +114,15 @@
   function visiblePages() {
     return pages.filter(({ question: q }) => !q.showIf || isSelected(q.showIf[0], q.showIf[1]));
   }
+  function syncPriorityOptions() {
+    const selects = [...host.querySelectorAll('[name^="priority_"]:not([name="priority_none"])')];
+    const selectedValues = new Set(selects.map(select => select.value).filter(Boolean));
+    selects.forEach(select => {
+      [...select.options].forEach(option => {
+        option.disabled = !!option.value && selectedValues.has(option.value) && select.value !== option.value;
+      });
+    });
+  }
   function showPage(index) {
     const nav = form.querySelector('.wizard-nav');
     nav?.remove();
@@ -136,6 +145,7 @@
     if (question.type === 'priority') {
       const none = host.querySelector('[name="priority_none"]');
       host.querySelectorAll('[name^="priority_"]:not([name="priority_none"])').forEach(select => { select.disabled = !!none?.checked; });
+      syncPriorityOptions();
     }
     document.getElementById('stepPart').textContent = currentLanguage === 'en' ? `Part ${si + 1} of ${sections.length}` : `ส่วนที่ ${si + 1} จาก ${sections.length}`;
     document.getElementById('stepTitle').textContent = t(section.title);
@@ -211,6 +221,7 @@
       } else if (input.name === 'priority_none' && none && !none.checked) {
         selects.forEach(select => { select.disabled = false; });
       }
+      syncPriorityOptions();
     }
     if (q?.type === 'checkbox' && ['programs', 'new_courses', 'continuation_concerns'].includes(q.name)) {
       const exclusive = q.name === 'continuation_concerns' ? 'ยังไม่มีเรื่องที่ทำให้ลังเล' : q.name === 'new_courses' ? 'ยังไม่มีคอร์สที่สนใจเพิ่ม' : null;
